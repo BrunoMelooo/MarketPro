@@ -1,0 +1,165 @@
+.container-admin {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.cabecalho-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1.2rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand h2 { font-size: 1.6rem; color: #0284c7; }
+.brand span { font-size: 0.9rem; color: #64748b; font-weight: 400; }
+.brand .user { font-size: 0.85rem; color: #475569; margin-top: 0.2rem; }
+
+.header-acoes {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn-loja {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-logout {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Cards de Acesso às Novas Telas */
+.atalhos-operacionais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card-atalho {
+  background: white;
+  padding: 1.6rem 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-atalho:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.atalho-adicionar { border-left: 5px solid #16a34a; }
+.atalho-estoque { border-left: 5px solid #0284c7; }
+
+.tag-modulo {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background-color: #f1f5f9;
+  color: #475569;
+  margin-bottom: 0.45rem;
+}
+
+.atalho-info h3 {
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+}
+
+.atalho-info p {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.btn-atalho-verde, .btn-atalho-azul {
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: white;
+}
+
+.btn-atalho-verde { background-color: #16a34a; }
+.btn-atalho-azul { background-color: #0284c7; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card-metrica {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  border-left: 5px solid #0284c7;
+}
+
+.card-faturamento { border-left-color: #16a34a; }
+.card-pedidos { border-left-color: #0284c7; }
+.card-estoque { border-left-color: #8b5cf6; }
+.card-alerta { border-left-color: #f59e0b; }
+
+.metrica-header { display: flex; justify-content: space-between; color: #64748b; font-size: 0.9rem; font-weight: 600; }
+.card-metrica h3 { font-size: 1.8rem; color: #0f172a; margin: 0.6rem 0 0.2rem 0; font-weight: 700; }
+.card-metrica p { font-size: 0.8rem; color: #94a3b8; }
+
+.secao-graficos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 960px) {
+  .secao-graficos {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.card-grafico {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.card-grafico h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 1rem; }
+
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}

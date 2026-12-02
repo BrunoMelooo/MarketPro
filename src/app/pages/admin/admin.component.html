@@ -1,0 +1,92 @@
+<div class="container-admin">
+  <header class="cabecalho-admin">
+    <div class="brand">
+      <h2>MarketPro <span>Gestão Interna & Dashboard</span></h2>
+      <p class="user">Administrador Conectado: <strong>{{ servicoAutenticacao.valorUsuarioAtual?.nome || 'Bruno Melo' }}</strong></p>
+    </div>
+    <div class="header-acoes">
+      <button (click)="voltarParaLoja()" class="btn-loja">Ver Loja</button>
+      <button (click)="sair()" class="btn-logout">Encerrar Sessão</button>
+    </div>
+  </header>
+
+  <section class="atalhos-operacionais">
+    <div class="card-atalho atalho-adicionar" (click)="irParaAdicionarProduto()">
+      <div class="atalho-info">
+        <span class="tag-modulo">Catálogo</span>
+        <h3>Adicionar Produtos</h3>
+        <p>Cadastre novos itens com preço, categoria, estoque inicial e imagem.</p>
+      </div>
+      <button type="button" class="btn-atalho-verde">Acessar Tela →</button>
+    </div>
+
+    <div class="card-atalho atalho-estoque" (click)="irParaGerenciarEstoque()">
+      <div class="atalho-info">
+        <span class="tag-modulo">Inventário & Preços</span>
+        <h3>Gerenciar Estoque e Preços</h3>
+        <p>Atualize preços, quantidades disponíveis, monitore alertas ou remova produtos.</p>
+      </div>
+      <button type="button" class="btn-atalho-azul">Acessar Tela →</button>
+    </div>
+  </section>
+
+  <section class="dashboard-grid">
+    <div class="card-metrica card-faturamento">
+      <div class="metrica-header">
+        <span>Faturamento Total</span>
+      </div>
+      <h3>R$ {{ faturamentoTotal.toFixed(2) }}</h3>
+      <p>Receita liquidada de pedidos</p>
+    </div>
+
+    <div class="card-metrica card-pedidos">
+      <div class="metrica-header">
+        <span>Total de Vendas</span>
+      </div>
+      <h3>{{ totalVendasCount }} pedidos</h3>
+      <p>Concluídos via checkout</p>
+    </div>
+
+    <div class="card-metrica card-estoque">
+      <div class="metrica-header">
+        <span>Itens em Estoque</span>
+      </div>
+      <h3>{{ totalItensEstoque }} un</h3>
+      <p>Inventário global disponível</p>
+    </div>
+
+    <div class="card-metrica card-alerta">
+      <div class="metrica-header">
+        <span>Baixo Estoque</span>
+      </div>
+      <h3>{{ produtosBaixoEstoque }} itens</h3>
+      <p>Alerta de reposição (≤ {{ limiteEstoqueMinimo }} un)</p>
+    </div>
+  </section>
+
+  <section class="secao-graficos">
+    <div class="card card-grafico">
+      <h3>Estoque por Categoria (Visão Geral)</h3>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [plugins]="barChartPlugins"
+          [legend]="barChartLegend"
+          [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="card card-grafico">
+      <h3>Receita por Forma de Pagamento</h3>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="doughnutChartData"
+          [options]="doughnutChartOptions"
+          [type]="'doughnut'">
+        </canvas>
+      </div>
+    </div>
+  </section>
+</div>
